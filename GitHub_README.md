@@ -182,20 +182,8 @@ Please reach out. Collaboration opportunities include:
 - Developing DAX measure libraries
 - Client-facing dashboard design and delivery
 
-**To discuss working together:** Open an issue, or connect via LinkedIn (link in profile).
+**To discuss working together:** Open an issue, or connect via LinkedIn (https://www.linkedin.com/in/sakshi-jairath-88a6a1129/).
 
 ---
 
-## 📜 Disclaimer
 
-This project is independent and not affiliated with or endorsed by Wolters Kluwer. All SQL queries and data models are based on publicly available knowledge and direct system access by licensed CCH users. Always ensure you have appropriate authorisation before accessing your firm's database.
-
----
-
-## 📄 Licence
-
-MIT — free to use, adapt, and share with attribution.
-
----
-
-*Built for the accounting profession. Questions? Open an issue or connect on LinkedIn.*
