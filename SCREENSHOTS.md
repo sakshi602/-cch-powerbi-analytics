@@ -20,21 +20,10 @@ The bottom row delivers operational intelligence: a WIP ageing donut chart segme
 
 ---
 
-## Screenshot 2 — SQL Queries & Star Schema Data Model
-
-![SQL and Data Model](images/02_sql_datamodel.png)
-
-This screenshot demonstrates the technical foundation that powers the entire platform — the SQL layer and the underlying data model.
-
-On the left, a syntax-highlighted view of one of the six T-SQL extraction queries written for this project. This particular query pulls open WIP transactions from the CCH SQL Server database, joining across the staff, client, and job dimension tables to produce a clean, analysis-ready dataset. The query uses `DATEDIFF` to calculate WIP age in real time, ensuring that every time the Power BI report refreshes, the ageing figures are current. All six queries follow the same pattern: read-only, optimised for Power BI DirectQuery or scheduled import, and safe to run against a live CCH production database.
-
-On the right, the star schema data model shows how all eight tables relate to one another. Four fact tables — WIP transactions, billing invoices, timesheets, and compliance deadlines — sit at the centre, each connected to the shared dimension tables for clients, staff, jobs, and dates. This design ensures that every dashboard, every DAX measure, and every cross-filter in Power BI operates on a consistent, well-structured foundation rather than raw, denormalised exports.
-
-**Key technologies demonstrated:** T-SQL, SQL Server, Power BI data modelling, star schema design, foreign key relationships.
 
 ---
 
-## Screenshot 3 — Machine Learning Models & Predictive Analytics
+## Screenshot 2 — Machine Learning Models & Predictive Analytics
 
 ![ML Models](images/03_ml_models.png)
 
@@ -48,7 +37,7 @@ The model comparison bar chart in the top right shows 5-fold cross-validated AUC
 
 ---
 
-## Screenshot 4 — Full Project Summary Card
+## Screenshot 3 — Full Project Summary Card
 
 ![Project Summary](images/04_project_summary.png)
 
@@ -62,7 +51,7 @@ The bottom row of eight stat cards captures the headline achievements: 9,757 tot
 
 ---
 
-## Screenshot 5 — WIP & Billing Deep-Dive Dashboard
+## Screenshot 4 — WIP & Billing Deep-Dive Dashboard
 
 ![WIP and Billing Deep-Dive](images/05_wip_billing_deepdive.png)
 
@@ -78,7 +67,7 @@ The bottom row adds client-level granularity: the top 10 clients by open WIP val
 
 ---
 
-## Screenshot 6 — Power BI DAX Measures & KPI Visuals
+## Screenshot 5 — Power BI DAX Measures & KPI Visuals
 
 ![Power BI DAX](images/06_powerbi_dax.png)
 
@@ -92,7 +81,7 @@ The two gauge-style visuals on the right demonstrate how key rates are presented
 
 ---
 
-## Screenshot 7 — ML Confusion Matrices & Model Evaluation
+## Screenshot 6 — ML Confusion Matrices & Model Evaluation
 
 ![ML Confusion Matrices](images/07_ml_confusion.png)
 
@@ -106,7 +95,7 @@ The bottom left precision-recall curve panel complements the ROC analysis by sho
 
 ---
 
-## Screenshot 8 — Client Risk & Debtor Analysis Dashboard
+## Screenshot7 — Client Risk & Debtor Analysis Dashboard
 
 ![Client Risk and Debtors](images/08_client_risk_debtor.png)
 
@@ -122,19 +111,14 @@ The bottom half delivers client-level actionability. The top eight at-risk clien
 
 ---
 
-## 🗂️ How These Screenshots Were Created
-
-All eight screenshots were generated programmatically in Python using `matplotlib` and `seaborn`, driven by the synthetic CCH dataset built for this project. Every chart, table, gauge, and heatmap reflects real aggregations and model outputs from the underlying data — not mock-ups or static images.
-
-The full code to reproduce every screenshot is included in the repository at `generate_screenshots.py` and `generate_screenshots2.py`.
 
 | Screenshot | Theme | Charts / Panels |
 |---|---|---|
 | 01 Executive Dashboard | Light | 4 KPI cards, 6 charts |
-| 02 SQL & Data Model | Dark | SQL code view, star schema diagram |
-| 03 ML Models Overview | Dark | ROC curves, feature importance, forecasting |
-| 04 Project Summary | Dark | Dataset table, repo tree, 8 stat cards |
-| 05 WIP & Billing Deep-Dive | Light | 6 analytical charts |
-| 06 Power BI DAX Visuals | Dark | DAX code, gauges, sparkline, scorecard |
-| 07 ML Confusion Matrices | Dark | 3 confusion matrices, PR curves, comparison |
-| 08 Client Risk & Debtors | Light | Risk scatter, ageing, regional, at-risk table |
+
+| 02 ML Models Overview | Dark | ROC curves, feature importance, forecasting |
+| 03 Project Summary | Dark | Dataset table, repo tree, 8 stat cards |
+| 04 WIP & Billing Deep-Dive | Light | 6 analytical charts |
+| 05 Power BI DAX Visuals | Dark | DAX code, gauges, sparkline, scorecard |
+| 06 ML Confusion Matrices | Dark | 3 confusion matrices, PR curves, comparison |
+| 07 Client Risk & Debtors | Light | Risk scatter, ageing, regional, at-risk table |
