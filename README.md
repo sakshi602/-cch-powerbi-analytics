@@ -116,5 +116,4 @@ Actively seeking Power BI developers, SQL specialists, and practice technology c
 
 ---
 
-Disclaimer: Independent project, not affiliated with Wolters Kluwer. All data is synthetic.
-MIT Licence.
+
