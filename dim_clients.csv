@@ -1,0 +1,101 @@
+ClientID,ClientName,EntityType,PartnerID,ManagerID,AnnualFeeTarget,Region,Active,ClientSince
+1001,Deloitte Advisory Ltd,Limited Company,1,3,15000,West,1,2020-02-01
+1002,Patel & Sons Accountants,Trust,2,3,3500,Scotland,1,2010-12-01
+1003,Harrison Moore LLP,Partnership,1,10,10000,West,0,2014-04-01
+1004,Greenfield Tax Services,Limited Company,1,4,3500,Midlands,1,2013-03-01
+1005,Clarke Birch & Co,Sole Trader,2,4,3500,East,1,2021-02-01
+1006,Northern Accounts Ltd,Sole Trader,1,3,5000,South,1,2020-12-01
+1007,Premier Business Solutions,Sole Trader,2,4,5000,Midlands,1,2018-02-01
+1008,Midlands Tax Advisory,LLP,2,4,7500,West,0,2019-07-01
+1009,Eastwood Partners,Limited Company,2,10,2500,Scotland,1,2010-01-01
+1010,Sterling Financial Group,Partnership,1,10,3500,North,1,2011-04-01
+1011,Wright & Associates,Sole Trader,1,10,5000,West,1,2013-09-01
+1012,Blue Ridge Accounting,Trust,1,10,7500,Scotland,1,2019-01-01
+1013,Apex Tax Consultants,LLP,1,3,1500,East,1,2018-04-01
+1014,Riverside Chartered Accountants,Sole Trader,1,10,20000,West,1,2021-11-01
+1015,Crown Business Services,Sole Trader,1,4,3500,North,1,2021-09-01
+1016,Thorn & Webb LLP,Sole Trader,1,3,2500,Scotland,1,2016-04-01
+1017,Meridian Accounts,Limited Company,2,4,10000,Scotland,1,2017-10-01
+1018,Pinnacle Advisory Group,Limited Company,1,4,5000,Scotland,1,2014-01-01
+1019,Summit Tax Solutions,Limited Company,2,4,15000,East,1,2022-03-01
+1020,Valley Accountancy Services,Limited Company,1,10,3500,West,1,2021-07-01
+1021,Blackwood & Co,Limited Company,1,10,5000,East,1,2015-05-01
+1022,Crestwood Financial,Sole Trader,1,3,5000,South,1,2012-04-01
+1023,Highfield Accountants,Limited Company,2,3,20000,South,1,2022-06-01
+1024,Orion Tax Partners,Limited Company,2,10,1500,West,0,2011-02-01
+1025,Beacon Business Advisory,Limited Company,2,4,3500,East,0,2016-02-01
+1026,Ashford & Clarke,Partnership,2,3,2500,North,1,2015-06-01
+1027,Redwood Accounts,Sole Trader,1,10,2500,Scotland,1,2019-05-01
+1028,Northgate Chartered,Limited Company,2,10,3500,Scotland,1,2022-01-01
+1029,Lakeside Tax Group,Limited Company,1,10,3500,West,1,2021-08-01
+1030,Phoenix Accountancy,Sole Trader,1,4,3500,South,1,2018-02-01
+1031,Deloitte Advisory Ltd 30,Limited Company,2,10,7500,South,1,2016-02-01
+1032,Patel & Sons Accountants 31,Sole Trader,2,10,10000,Scotland,1,2018-05-01
+1033,Harrison Moore LLP 32,Sole Trader,2,10,1500,West,1,2020-10-01
+1034,Greenfield Tax Services 33,Charity,2,10,2500,East,1,2015-10-01
+1035,Clarke Birch & Co 34,Trust,2,3,5000,South,1,2013-12-01
+1036,Northern Accounts Ltd 35,LLP,2,3,3500,East,1,2011-01-01
+1037,Premier Business Solutions 36,Limited Company,2,10,2500,South,1,2020-04-01
+1038,Midlands Tax Advisory 37,Sole Trader,2,4,2500,South,1,2022-05-01
+1039,Eastwood Partners 38,Partnership,1,3,3500,Midlands,1,2011-04-01
+1040,Sterling Financial Group 39,Limited Company,2,10,7500,South,1,2011-07-01
+1041,Wright & Associates 40,Sole Trader,2,3,2500,North,1,2014-08-01
+1042,Blue Ridge Accounting 41,Limited Company,1,3,5000,West,1,2020-06-01
+1043,Apex Tax Consultants 42,Sole Trader,2,4,5000,West,1,2012-06-01
+1044,Riverside Chartered Accountants 43,Charity,1,10,2500,East,1,2015-04-01
+1045,Crown Business Services 44,Limited Company,1,10,3500,South,1,2020-05-01
+1046,Thorn & Webb LLP 45,Partnership,2,4,2500,North,1,2021-11-01
+1047,Meridian Accounts 46,Limited Company,1,4,5000,East,1,2020-02-01
+1048,Pinnacle Advisory Group 47,Limited Company,1,10,1500,Midlands,1,2019-11-01
+1049,Summit Tax Solutions 48,Limited Company,1,10,1500,East,1,2012-09-01
+1050,Valley Accountancy Services 49,Sole Trader,1,4,5000,East,1,2021-04-01
+1051,Blackwood & Co 50,Trust,2,3,2500,South,1,2012-08-01
+1052,Crestwood Financial 51,Partnership,1,3,1500,Midlands,1,2016-05-01
+1053,Highfield Accountants 52,Charity,2,4,3500,East,1,2020-12-01
+1054,Orion Tax Partners 53,LLP,1,3,1500,North,0,2018-04-01
+1055,Beacon Business Advisory 54,Limited Company,1,4,10000,North,1,2020-06-01
+1056,Ashford & Clarke 55,Charity,1,3,1500,West,1,2022-01-01
+1057,Redwood Accounts 56,Sole Trader,1,3,5000,Midlands,1,2013-01-01
+1058,Northgate Chartered 57,Sole Trader,2,10,3500,Midlands,0,2022-06-01
+1059,Lakeside Tax Group 58,Sole Trader,2,10,5000,West,0,2016-05-01
+1060,Phoenix Accountancy 59,Limited Company,1,3,3500,East,1,2011-04-01
+1061,Deloitte Advisory Ltd 60,Limited Company,1,3,2500,Midlands,1,2019-12-01
+1062,Patel & Sons Accountants 61,Limited Company,2,10,20000,North,1,2015-04-01
+1063,Harrison Moore LLP 62,LLP,1,10,7500,North,1,2020-08-01
+1064,Greenfield Tax Services 63,Limited Company,1,10,7500,South,1,2016-11-01
+1065,Clarke Birch & Co 64,Limited Company,1,4,2500,Midlands,1,2017-03-01
+1066,Northern Accounts Ltd 65,Limited Company,2,3,1500,East,1,2014-03-01
+1067,Premier Business Solutions 66,Sole Trader,2,10,3500,West,1,2013-12-01
+1068,Midlands Tax Advisory 67,LLP,2,3,3500,West,1,2018-09-01
+1069,Eastwood Partners 68,Sole Trader,1,4,3500,East,1,2014-12-01
+1070,Sterling Financial Group 69,Trust,1,4,7500,Scotland,1,2019-07-01
+1071,Wright & Associates 70,Partnership,2,10,2500,South,1,2019-07-01
+1072,Blue Ridge Accounting 71,Sole Trader,2,4,15000,West,1,2015-04-01
+1073,Apex Tax Consultants 72,Sole Trader,2,3,3500,Midlands,1,2012-09-01
+1074,Riverside Chartered Accountants 73,LLP,2,10,7500,South,1,2017-02-01
+1075,Crown Business Services 74,Partnership,1,3,2500,Midlands,1,2022-01-01
+1076,Thorn & Webb LLP 75,Partnership,2,3,3500,North,1,2011-03-01
+1077,Meridian Accounts 76,Partnership,1,4,5000,South,0,2020-03-01
+1078,Pinnacle Advisory Group 77,Sole Trader,2,4,2500,West,1,2022-11-01
+1079,Summit Tax Solutions 78,Limited Company,1,4,2500,South,1,2016-10-01
+1080,Valley Accountancy Services 79,Sole Trader,2,4,15000,South,1,2011-07-01
+1081,Blackwood & Co 80,LLP,2,4,5000,South,1,2016-10-01
+1082,Crestwood Financial 81,Limited Company,2,10,1500,Scotland,0,2017-09-01
+1083,Highfield Accountants 82,Limited Company,2,3,3500,South,1,2014-09-01
+1084,Orion Tax Partners 83,Sole Trader,1,3,3500,Midlands,0,2010-11-01
+1085,Beacon Business Advisory 84,Limited Company,2,3,5000,North,1,2021-02-01
+1086,Ashford & Clarke 85,Limited Company,1,3,2500,East,1,2020-09-01
+1087,Redwood Accounts 86,Partnership,1,4,2500,South,1,2022-05-01
+1088,Northgate Chartered 87,Limited Company,1,3,1500,West,0,2022-11-01
+1089,Lakeside Tax Group 88,LLP,1,10,3500,South,1,2015-02-01
+1090,Phoenix Accountancy 89,Limited Company,2,10,5000,West,1,2014-07-01
+1091,Deloitte Advisory Ltd 90,Sole Trader,1,3,1500,Midlands,0,2012-08-01
+1092,Patel & Sons Accountants 91,Partnership,1,3,10000,West,1,2010-12-01
+1093,Harrison Moore LLP 92,Partnership,1,10,3500,East,1,2021-05-01
+1094,Greenfield Tax Services 93,Limited Company,2,10,2500,North,1,2018-03-01
+1095,Clarke Birch & Co 94,Partnership,2,4,1500,West,1,2018-02-01
+1096,Northern Accounts Ltd 95,Limited Company,2,10,2500,West,1,2020-05-01
+1097,Premier Business Solutions 96,Limited Company,2,4,10000,North,1,2020-09-01
+1098,Midlands Tax Advisory 97,Limited Company,1,4,5000,East,1,2019-04-01
+1099,Eastwood Partners 98,Sole Trader,1,4,3500,South,1,2012-06-01
+1100,Sterling Financial Group 99,Sole Trader,2,4,5000,West,1,2022-03-01

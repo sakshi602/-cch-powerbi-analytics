@@ -1,0 +1,11 @@
+StaffID,Name,Role,Department,Hourly_Rate,Target_Utilisation_Pct,Annual_Chargeable_Hours_Target
+1,James Harrison,Partner,Tax,180,75,1400
+2,Sarah Mitchell,Partner,Accounts,175,75,1400
+3,David Chen,Manager,Tax,120,80,1550
+4,Emma Thompson,Manager,Accounts,115,80,1550
+5,Michael Patel,Senior,Tax,85,85,1650
+6,Laura Williams,Senior,Accounts,80,85,1650
+7,Robert Okafor,Junior,Tax,55,90,1750
+8,Priya Sharma,Junior,Accounts,52,90,1750
+9,Thomas Clarke,Senior,Audit,82,85,1650
+10,Fiona MacDonald,Manager,Audit,118,80,1550

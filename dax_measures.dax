@@ -1,0 +1,189 @@
+// =============================================================
+// CCH Wolters Kluwer Analytics Platform
+// DAX Measure Library — Power BI
+// =============================================================
+// Paste these into Power BI Desktop > Modelling > New Measure
+// Organise into a dedicated [_Measures] table (blank query)
+// =============================================================
+
+
+// ── BILLING MEASURES ─────────────────────────────────────────
+
+Total Billed =
+SUMX(fact_Billing, fact_Billing[InvoiceAmount])
+
+Total Collected =
+SUMX(fact_Billing, fact_Billing[PaidAmount])
+
+Total Outstanding =
+SUMX(fact_Billing, fact_Billing[Outstanding])
+
+Collection Rate % =
+DIVIDE([Total Collected], [Total Billed], 0) * 100
+
+Avg Days To Pay =
+AVERAGEX(
+    FILTER(fact_Billing, fact_Billing[DaysToPay] <> BLANK()),
+    fact_Billing[DaysToPay]
+)
+
+Billing vs Budget =
+VAR MonthlyBudget =
+    SUMX(dim_Clients, dim_Clients[AnnualFeeTarget] / 12)
+RETURN
+    [Total Billed] - MonthlyBudget
+
+Billing vs Budget % =
+DIVIDE([Billing vs Budget], SUMX(dim_Clients, dim_Clients[AnnualFeeTarget] / 12), 0) * 100
+
+Rolling 12M Billing =
+CALCULATE(
+    [Total Billed],
+    DATESINPERIOD(dim_Date[Date], LASTDATE(dim_Date[Date]), -12, MONTH)
+)
+
+YTD Billing =
+TOTALYTD([Total Billed], dim_Date[Date])
+
+Prior Year Billing =
+CALCULATE([Total Billed], SAMEPERIODLASTYEAR(dim_Date[Date]))
+
+Billing YoY Growth % =
+DIVIDE([Total Billed] - [Prior Year Billing], [Prior Year Billing], 0) * 100
+
+
+// ── WIP MEASURES ─────────────────────────────────────────────
+
+Total WIP Value =
+CALCULATE(
+    SUMX(fact_WIP, fact_WIP[Value]),
+    fact_WIP[BilledFlag] = 0
+)
+
+WIP Aged 60+ Days =
+CALCULATE(
+    SUMX(fact_WIP, fact_WIP[Value]),
+    fact_WIP[BilledFlag] = 0,
+    DATEDIFF(fact_WIP[WorkDate], TODAY(), DAY) >= 60
+)
+
+WIP Aged 90+ Days =
+CALCULATE(
+    SUMX(fact_WIP, fact_WIP[Value]),
+    fact_WIP[BilledFlag] = 0,
+    DATEDIFF(fact_WIP[WorkDate], TODAY(), DAY) >= 90
+)
+
+Avg WIP Age Days =
+AVERAGEX(
+    FILTER(fact_WIP, fact_WIP[BilledFlag] = 0),
+    DATEDIFF(fact_WIP[WorkDate], TODAY(), DAY)
+)
+
+Total Write Adjustments =
+SUMX(fact_WIP, fact_WIP[WriteAdjustment])
+
+Recovery Rate % =
+DIVIDE(
+    SUMX(FILTER(fact_WIP, fact_WIP[BilledFlag] = 1), fact_WIP[NetBilled]),
+    SUMX(FILTER(fact_WIP, fact_WIP[BilledFlag] = 1), fact_WIP[Value]),
+    0
+) * 100
+
+
+// ── STAFF UTILISATION MEASURES ───────────────────────────────
+
+Total Chargeable Hours =
+SUMX(fact_Timesheets, fact_Timesheets[ChargeableHours])
+
+Total Non-Chargeable Hours =
+SUMX(fact_Timesheets, fact_Timesheets[NonChargeableHours])
+
+Total Hours Worked =
+SUMX(fact_Timesheets, fact_Timesheets[TotalHours])
+
+Utilisation % =
+DIVIDE([Total Chargeable Hours], [Total Hours Worked], 0) * 100
+
+Utilisation vs Target =
+VAR AvgTarget = AVERAGEX(dim_Staff, dim_Staff[Target_Utilisation_Pct])
+RETURN [Utilisation %] - AvgTarget
+
+Chargeable Hours YTD =
+TOTALYTD([Total Chargeable Hours], dim_Date[Date])
+
+Hours Target YTD =
+VAR DaysYTD =
+    DATEDIFF(DATE(YEAR(TODAY()), 1, 1), TODAY(), DAY)
+VAR WorkingDaysYTD = DaysYTD * 5 / 7
+RETURN
+    SUMX(dim_Staff, dim_Staff[Annual_Chargeable_Hours_Target])
+    / 52 * (WorkingDaysYTD / 5)
+
+
+// ── COMPLIANCE MEASURES ──────────────────────────────────────
+
+Total Deadlines =
+COUNTROWS(fact_Compliance)
+
+Completed On Time =
+CALCULATE(
+    COUNTROWS(fact_Compliance),
+    fact_Compliance[Status] = "Complete",
+    fact_Compliance[IsLate] = 0
+)
+
+Completed Late =
+CALCULATE(
+    COUNTROWS(fact_Compliance),
+    fact_Compliance[Status] = "Complete",
+    fact_Compliance[IsLate] = 1
+)
+
+Outstanding Deadlines =
+CALCULATE(
+    COUNTROWS(fact_Compliance),
+    fact_Compliance[Status] = "Outstanding"
+)
+
+Overdue Deadlines =
+CALCULATE(
+    COUNTROWS(fact_Compliance),
+    fact_Compliance[Status] = "Outstanding",
+    fact_Compliance[DeadlineDate] < TODAY()
+)
+
+On Time % =
+DIVIDE([Completed On Time], [Total Deadlines], 0) * 100
+
+Deadlines Due 14 Days =
+CALCULATE(
+    COUNTROWS(fact_Compliance),
+    fact_Compliance[Status] = "Outstanding",
+    fact_Compliance[DeadlineDate] >= TODAY(),
+    fact_Compliance[DeadlineDate] <= TODAY() + 14
+)
+
+
+// ── DEBTOR MEASURES ──────────────────────────────────────────
+
+Debtors 0-30 Days =
+CALCULATE([Total Outstanding],
+    DATEDIFF(fact_Billing[InvoiceDate], TODAY(), DAY) <= 30)
+
+Debtors 31-60 Days =
+CALCULATE([Total Outstanding],
+    DATEDIFF(fact_Billing[InvoiceDate], TODAY(), DAY) > 30,
+    DATEDIFF(fact_Billing[InvoiceDate], TODAY(), DAY) <= 60)
+
+Debtors 61-90 Days =
+CALCULATE([Total Outstanding],
+    DATEDIFF(fact_Billing[InvoiceDate], TODAY(), DAY) > 60,
+    DATEDIFF(fact_Billing[InvoiceDate], TODAY(), DAY) <= 90)
+
+Debtors 90+ Days =
+CALCULATE([Total Outstanding],
+    DATEDIFF(fact_Billing[InvoiceDate], TODAY(), DAY) > 90)
+
+Debtor Days =
+DIVIDE([Total Outstanding], [Rolling 12M Billing] / 365, 0)
